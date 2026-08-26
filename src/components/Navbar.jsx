@@ -47,8 +47,8 @@ export default function Navbar() {
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center">
-            <img src="/logo.png" alt="Abroad Planners Logo" className="h-16 w-auto" />
+          <Link to="/" className="flex items-center bg-brand-darkGreen p-2.5 rounded-xl shadow-md border border-brand-primaryGold/20">
+            <img src="/logo.png" alt="Abroad Planners Logo" className="h-12 sm:h-14 w-auto" />
           </Link>
 
           {/* Desktop Nav */}

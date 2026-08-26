@@ -46,7 +46,7 @@ export default function EducationVisaSection() {
           
           <div className="order-1 lg:order-2 relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] lg:aspect-square">
             <img 
-              src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=2070&auto=format&fit=crop" 
+              src="/education-visa.jpg" 
               alt="International Education Consulting" 
               className="w-full h-full object-cover"
             />

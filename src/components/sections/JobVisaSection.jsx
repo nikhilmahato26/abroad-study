@@ -16,7 +16,7 @@ export default function JobVisaSection() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] lg:aspect-square">
             <img 
-              src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1768&auto=format&fit=crop" 
+              src="/job-visa.jpg" 
               alt="Professional Career Consulting" 
               className="w-full h-full object-cover"
             />
