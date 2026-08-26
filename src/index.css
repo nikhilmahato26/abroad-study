@@ -1,0 +1,75 @@
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .theme {
+    --font-heading: 'Playfair Display', serif;
+    --font-sans: 'Inter', sans-serif;
+  }
+  :root {
+    --background: 55 50% 98%; /* Cream: #FFFDF5 */
+    --foreground: 148 18% 12%; /* Dark Text: #18231D */
+    --card: 0 0% 100%;
+    --card-foreground: 148 18% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 148 18% 12%;
+    
+    /* Primary: Deep Green #0B5D3B */
+    --primary: 155 79% 20%;
+    --primary-foreground: 55 50% 98%;
+    
+    /* Secondary: Primary Gold #C9A227 */
+    --secondary: 45 67% 47%;
+    --secondary-foreground: 148 18% 12%;
+    
+    --muted: 75 22% 96%; /* Off White: #F7F8F3 */
+    --muted-foreground: 148 18% 40%;
+    
+    --accent: 45 67% 47%;
+    --accent-foreground: 155 79% 20%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 45 67% 80%; /* Light Gold tint for borders */
+    --input: 75 22% 90%;
+    --ring: 45 67% 47%;
+    
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 148 18% 12%;
+    --foreground: 55 50% 98%;
+    --card: 155 83% 15%; /* Dark Green #06452D */
+    --card-foreground: 55 50% 98%;
+    --popover: 155 83% 15%;
+    --popover-foreground: 55 50% 98%;
+    --primary: 155 79% 20%;
+    --primary-foreground: 55 50% 98%;
+    --secondary: 45 67% 47%;
+    --secondary-foreground: 148 18% 12%;
+    --muted: 155 83% 10%;
+    --muted-foreground: 75 22% 80%;
+    --accent: 45 67% 47%;
+    --accent-foreground: 155 79% 20%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 155 83% 25%;
+    --input: 155 83% 25%;
+    --ring: 45 67% 47%;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading tracking-tight;
+  }
+}
