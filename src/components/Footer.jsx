@@ -1,10 +1,40 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
-import { Globe, Mail, MapPin } from 'lucide-react'
+import { Mail, MapPin } from 'lucide-react'
 import { businessData } from '@/data/business'
 
 export default function Footer() {
   const currentYear = new Date().getFullYear()
+
+  const scrollToSection = (targetId) => {
+    const element = document.getElementById(targetId)
+    if (element) {
+      const headerOffset = 80
+      const elementPosition = element.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      })
+    }
+  }
+
+  const quickLinks = [
+    { name: 'Home', targetId: 'home' },
+    { name: 'About', targetId: 'about' },
+    { name: 'Services', targetId: 'services' },
+    { name: 'Job Visa', targetId: 'job-visa' },
+    { name: 'Education Visa', targetId: 'education-visa' },
+    { name: 'Locations', targetId: 'locations' },
+    { name: 'Contact', targetId: 'contact' },
+  ]
+
+  const serviceTargetMap = {
+    'job-visa': 'job-visa',
+    'education-visa': 'education-visa',
+    'career-consulting': 'job-visa',
+    'study-abroad': 'education-visa',
+  }
 
   return (
     <footer className="bg-brand-darkGreen text-brand-offWhite pt-16 pb-8 border-t-[4px] border-brand-primaryGold">
@@ -12,9 +42,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
           {/* Brand */}
           <div className="space-y-6">
-            <Link to="/" className="flex items-center">
+            <button onClick={() => scrollToSection('home')} className="flex items-center cursor-pointer">
               <img src="/logo.png" alt="Abroad Planners Logo" className="h-20 w-auto" />
-            </Link>
+            </button>
             <p className="text-brand-offWhite/80 text-sm leading-relaxed max-w-xs">
               {businessData.type} focused on helping individuals explore international education and career opportunities.
             </p>
@@ -24,14 +54,14 @@ export default function Footer() {
           <div>
             <h4 className="font-heading font-semibold text-lg text-white mb-6">Quick Links</h4>
             <ul className="space-y-3">
-              {['Home', 'About', 'Services', 'Job Visa', 'Education Visa', 'Locations', 'Contact'].map((link) => (
-                <li key={link}>
-                  <Link
-                    to={`/${link.toLowerCase().replace(' ', '-')}`.replace('/home', '/')}
-                    className="text-brand-offWhite/80 hover:text-brand-primaryGold transition-colors text-sm"
+              {quickLinks.map((link) => (
+                <li key={link.name}>
+                  <button
+                    onClick={() => scrollToSection(link.targetId)}
+                    className="text-brand-offWhite/80 hover:text-brand-primaryGold transition-colors text-sm cursor-pointer text-left"
                   >
-                    {link}
-                  </Link>
+                    {link.name}
+                  </button>
                 </li>
               ))}
             </ul>
@@ -43,12 +73,12 @@ export default function Footer() {
             <ul className="space-y-3">
               {businessData.services.map((service) => (
                 <li key={service.id}>
-                  <Link
-                    to={`/${service.id}`}
-                    className="text-brand-offWhite/80 hover:text-brand-primaryGold transition-colors text-sm"
+                  <button
+                    onClick={() => scrollToSection(serviceTargetMap[service.id] || 'services')}
+                    className="text-brand-offWhite/80 hover:text-brand-primaryGold transition-colors text-sm cursor-pointer text-left"
                   >
                     {service.shortTitle}
-                  </Link>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -84,8 +114,8 @@ export default function Footer() {
             © {currentYear} {businessData.name}. All Rights Reserved.
           </p>
           <div className="flex items-center gap-4 text-sm text-brand-offWhite/60">
-            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+            <span className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('about')}>Privacy Policy</span>
+            <span className="hover:text-white transition-colors cursor-pointer" onClick={() => scrollToSection('about')}>Terms of Service</span>
           </div>
         </div>
       </div>

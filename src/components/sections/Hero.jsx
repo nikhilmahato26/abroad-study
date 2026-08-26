@@ -14,7 +14,7 @@ export default function Hero() {
   }
 
   return (
-    <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden bg-brand-cream">
+    <section id="home" className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden bg-brand-cream">
       {/* Background Graphic elements */}
       <div className="absolute top-0 right-0 w-1/2 h-full bg-brand-deepGreen rounded-bl-[120px] hidden lg:block opacity-10" />
       <div className="absolute -top-20 -right-20 w-[600px] h-[600px] bg-brand-primaryGold rounded-full opacity-5 blur-[100px]" />

@@ -1,34 +1,60 @@
 import React, { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import { Globe, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { businessData } from '@/data/business'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
-  const location = useLocation()
+  const [activeSection, setActiveSection] = useState('home')
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
+
+      const sections = ['home', 'about', 'services', 'job-visa', 'education-visa', 'locations', 'contact']
+      const scrollPosition = window.scrollY + 120
+
+      for (const sectionId of sections) {
+        const el = document.getElementById(sectionId)
+        if (el) {
+          const top = el.offsetTop
+          const height = el.offsetHeight
+          if (scrollPosition >= top && scrollPosition < top + height) {
+            setActiveSection(sectionId)
+            break
+          }
+        }
+      }
     }
+
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  useEffect(() => {
-    setIsOpen(false)
-  }, [location.pathname])
-
   const navLinks = [
-    { name: 'Home', path: '/' },
-    { name: 'About', path: '/about' },
-    { name: 'Services', path: '/services' },
-    { name: 'Job Visa', path: '/job-visa' },
-    { name: 'Education Visa', path: '/education-visa' },
-    { name: 'Locations', path: '/locations' },
-    { name: 'Contact', path: '/contact' },
+    { name: 'Home', targetId: 'home' },
+    { name: 'About', targetId: 'about' },
+    { name: 'Services', targetId: 'services' },
+    { name: 'Job Visa', targetId: 'job-visa' },
+    { name: 'Education Visa', targetId: 'education-visa' },
+    { name: 'Locations', targetId: 'locations' },
+    { name: 'Contact', targetId: 'contact' },
   ]
+
+  const scrollToSection = (targetId) => {
+    setIsOpen(false)
+    const element = document.getElementById(targetId)
+    if (element) {
+      const headerOffset = 80
+      const elementPosition = element.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      })
+    }
+  }
 
   const handleWhatsAppClick = () => {
     if (businessData.whatsappNumber) {
@@ -42,34 +68,39 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 w-full z-40 transition-all duration-300 ${
-        isScrolled ? 'bg-brand-cream/90 backdrop-blur-md shadow-sm py-3' : 'bg-brand-cream py-5'
+        isScrolled ? 'bg-brand-cream/95 backdrop-blur-md shadow-md py-3' : 'bg-brand-cream py-4'
       }`}
     >
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex items-center justify-between">
-          <Link to="/" className="flex items-center bg-brand-darkGreen p-2.5 rounded-xl shadow-md border border-brand-primaryGold/20">
-            <img src="/logo.png" alt="Abroad Planners Logo" className="h-12 sm:h-14 w-auto" />
-          </Link>
+          <button 
+            onClick={() => scrollToSection('home')} 
+            className="flex items-center bg-brand-darkGreen p-2 sm:p-2.5 rounded-xl shadow-md border border-brand-primaryGold/20 cursor-pointer hover:opacity-95 transition-opacity"
+          >
+            <img src="/logo.png" alt="Abroad Planners Logo" className="h-11 sm:h-13 w-auto" />
+          </button>
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-8">
             <ul className="flex items-center gap-6">
               {navLinks.map((link) => (
                 <li key={link.name}>
-                  <Link
-                    to={link.path}
-                    className={`text-sm font-medium transition-colors hover:text-brand-primaryGold ${
-                      location.pathname === link.path ? 'text-brand-primaryGold' : 'text-brand-darkText'
+                  <button
+                    onClick={() => scrollToSection(link.targetId)}
+                    className={`text-sm font-medium transition-colors cursor-pointer hover:text-brand-primaryGold ${
+                      activeSection === link.targetId 
+                        ? 'text-brand-primaryGold font-semibold border-b-2 border-brand-primaryGold pb-1' 
+                        : 'text-brand-darkText'
                     }`}
                   >
                     {link.name}
-                  </Link>
+                  </button>
                 </li>
               ))}
             </ul>
             <button
               onClick={handleWhatsAppClick}
-              className="bg-brand-deepGreen text-white px-5 py-2.5 rounded-md font-medium text-sm hover:bg-brand-darkGreen transition-colors"
+              className="bg-brand-deepGreen text-white px-5 py-2.5 rounded-md font-medium text-sm hover:bg-brand-darkGreen transition-colors cursor-pointer"
             >
               WHATSAPP US
             </button>
@@ -77,7 +108,7 @@ export default function Navbar() {
 
           {/* Mobile Menu Toggle */}
           <button
-            className="lg:hidden p-2 text-brand-darkText"
+            className="lg:hidden p-2 text-brand-darkText cursor-pointer"
             onClick={() => setIsOpen(!isOpen)}
             aria-label="Toggle menu"
           >
@@ -88,27 +119,27 @@ export default function Navbar() {
 
       {/* Mobile Nav */}
       <div
-        className={`lg:hidden absolute top-full left-0 w-full bg-brand-cream border-t border-brand-lightGold/20 shadow-lg transition-all duration-300 overflow-hidden ${
-          isOpen ? 'max-h-screen opacity-100 py-4' : 'max-h-0 opacity-0 py-0'
+        className={`lg:hidden absolute top-full left-0 w-full bg-brand-cream border-t border-brand-lightGold/20 shadow-xl transition-all duration-300 overflow-hidden ${
+          isOpen ? 'max-h-screen opacity-100 py-5' : 'max-h-0 opacity-0 py-0'
         }`}
       >
-        <ul className="flex flex-col px-4 space-y-4">
+        <ul className="flex flex-col px-6 space-y-4">
           {navLinks.map((link) => (
             <li key={link.name}>
-              <Link
-                to={link.path}
-                className={`block text-lg font-medium ${
-                  location.pathname === link.path ? 'text-brand-primaryGold' : 'text-brand-darkText'
+              <button
+                onClick={() => scrollToSection(link.targetId)}
+                className={`block text-left w-full text-lg font-medium cursor-pointer ${
+                  activeSection === link.targetId ? 'text-brand-primaryGold font-bold' : 'text-brand-darkText'
                 }`}
               >
                 {link.name}
-              </Link>
+              </button>
             </li>
           ))}
-          <li>
+          <li className="pt-2">
             <button
               onClick={handleWhatsAppClick}
-              className="w-full mt-4 bg-brand-deepGreen text-white px-5 py-3 rounded-md font-medium text-center hover:bg-brand-darkGreen transition-colors"
+              className="w-full bg-brand-deepGreen text-white px-5 py-3 rounded-md font-medium text-center hover:bg-brand-darkGreen transition-colors cursor-pointer"
             >
               WHATSAPP US
             </button>

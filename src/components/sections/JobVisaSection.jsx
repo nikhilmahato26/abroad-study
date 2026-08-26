@@ -11,7 +11,7 @@ export default function JobVisaSection() {
   ]
 
   return (
-    <section className="py-24 bg-brand-cream">
+    <section id="job-visa" className="py-24 bg-brand-cream">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative rounded-2xl overflow-hidden shadow-2xl aspect-[4/3] lg:aspect-square">
