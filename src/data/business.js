@@ -45,14 +45,38 @@ export const businessData = {
     {
       id: "career-consulting",
       title: "CAREER CONSULTING",
-      shortTitle: "Career Opportunities",
+      shortTitle: "Career Consulting",
       description: "Professional guidance for people exploring career opportunities abroad.",
     },
     {
-      id: "study-abroad",
-      title: "STUDY ABROAD CONSULTING",
-      shortTitle: "Global Education",
-      description: "Guidance through the international education journey.",
+      id: "study-abroad-counseling",
+      title: "STUDY ABROAD COUNSELING",
+      shortTitle: "Study Abroad Counseling",
+      description: "Abroad Planners guides students with personalized counseling for country selection, course planning, university shortlisting, visa preparation, career direction, and long-term academic success.",
+    },
+    {
+      id: "visa-documentation-support",
+      title: "VISA & DOCUMENTATION SUPPORT",
+      shortTitle: "Visa & Documentation",
+      description: "Abroad Planners helps students prepare for the visa process with proper document guidance, application support, financial documentation review, interview preparation, and step-by-step assistance to reduce confusion.",
+    },
+    {
+      id: "admissions-assistance",
+      title: "INTERNATIONAL ADMISSIONS ASSISTANCE",
+      shortTitle: "Admissions Assistance",
+      description: "We support students and recruitment partners through the complete admission process, including course selection, document guidance, application coordination, offer follow-ups, and communication with universities and colleges.",
+    },
+    {
+      id: "education-events",
+      title: "EDUCATION EVENTS & WORKSHOPS",
+      shortTitle: "Events & Workshops",
+      description: "We organize seminars, webinars, student interaction sessions, agent meets, and institutional workshops to promote international education opportunities and create stronger engagements.",
+    },
+    {
+      id: "pre-departure-settlement",
+      title: "PRE-DEPARTURE & SETTLEMENT GUIDANCE",
+      shortTitle: "Pre-Departure & Settlement",
+      description: "Abroad Planners supports students even after admission by guiding them on travel planning, accommodation, airport arrival, basic living arrangements, and important pre-departure steps for a smooth study-abroad journey.",
     }
   ],
   features: [

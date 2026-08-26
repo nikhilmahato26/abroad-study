@@ -3,11 +3,11 @@ import { GraduationCap, CheckCircle2 } from 'lucide-react'
 
 export default function EducationVisaSection() {
   const points = [
-    "Education Visa Consultation",
-    "Course & Career Guidance",
-    "Application Guidance",
-    "Documentation Support",
-    "Process Assistance"
+    "Study Abroad Counseling & University Shortlisting",
+    "International Admissions & Document Coordination",
+    "Visa Preparation & Financial Document Review",
+    "Education Seminars, Webinars & Workshops",
+    "Pre-Departure, Travel & Settlement Guidance"
   ]
 
   return (

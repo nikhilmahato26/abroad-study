@@ -123,10 +123,14 @@ export default function ConsultationForm() {
                 <SelectValue placeholder="Select a service" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="job-visa">Job Visa</SelectItem>
-                <SelectItem value="education-visa">Education Visa</SelectItem>
-                <SelectItem value="study-abroad">Study Abroad</SelectItem>
-                <SelectItem value="career-consultation">Career Consultation</SelectItem>
+                <SelectItem value="job-visa">Job Visa Consulting</SelectItem>
+                <SelectItem value="education-visa">Education Visa Consulting</SelectItem>
+                <SelectItem value="career-consulting">Career Consulting</SelectItem>
+                <SelectItem value="study-abroad-counseling">Study Abroad Counseling</SelectItem>
+                <SelectItem value="visa-documentation-support">Visa & Documentation Support</SelectItem>
+                <SelectItem value="admissions-assistance">International Admissions Assistance</SelectItem>
+                <SelectItem value="education-events">Education Events & Workshops</SelectItem>
+                <SelectItem value="pre-departure-settlement">Pre-Departure & Settlement Guidance</SelectItem>
                 <SelectItem value="general">General Consultation</SelectItem>
               </SelectContent>
             </Select>
