@@ -32,9 +32,9 @@ export const businessData = {
   services: [
     {
       id: "job-visa",
-      title: "JOB VISA CONSULTING",
+      title: "JOB VISA CONSULTING & GLOBAL PLACEMENT",
       shortTitle: "Job Visa",
-      description: "Guidance for individuals exploring international employment and job visa opportunities.",
+      description: "Pay after visa job opportunities across Warehouses, Companies, Logistics, Manufacturing, and Farms in Poland, Germany, UK, Canada, UAE & more with complete documentation and settlement care.",
     },
     {
       id: "education-visa",
