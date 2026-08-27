@@ -25,6 +25,7 @@ export default function Footer() {
     { name: 'Services', targetId: 'services' },
     { name: 'Job Visa', targetId: 'job-visa' },
     { name: 'Education Visa', targetId: 'education-visa' },
+    { name: 'Life Abroad', targetId: 'global-showcase' },
     { name: 'Locations', targetId: 'locations' },
     { name: 'Contact', targetId: 'contact' },
   ]

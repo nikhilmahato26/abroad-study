@@ -7,6 +7,7 @@ import WhyChooseUs from '@/components/sections/WhyChooseUs'
 import Process from '@/components/sections/Process'
 import JobVisaSection from '@/components/sections/JobVisaSection'
 import EducationVisaSection from '@/components/sections/EducationVisaSection'
+import GlobalExperienceShowcase from '@/components/sections/GlobalExperienceShowcase'
 import GlobalOpportunities from '@/components/sections/GlobalOpportunities'
 import LocationsSection from '@/components/sections/LocationsSection'
 import AboutSection from '@/components/sections/AboutSection'
@@ -45,6 +46,7 @@ export default function Home() {
       <Process />
       <JobVisaSection />
       <EducationVisaSection />
+      <GlobalExperienceShowcase />
       <GlobalOpportunities />
       <AboutSection />
       <LocationsSection />
