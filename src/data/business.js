@@ -2,8 +2,8 @@ export const businessData = {
   name: "ABROAD PLANNERS",
   type: "Job and Education Visa Consultancy",
   email: "abroadplanners555@gmail.com",
-  phone: "Coming Soon", // NOT PROVIDED YET
-  whatsappNumber: "", // Configuration variable - update this later
+  phone: "+91-8144018599",
+  whatsappNumber: "918144018599", // Configuration variable - update this later
   whatsappMessageTemplate: "Hello Abroad Planners! I would like to schedule a consultation regarding ",
   addresses: [
     {
