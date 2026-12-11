@@ -1,9 +1,11 @@
 import React from 'react'
 import ConsultationForm from '../ConsultationForm'
 import { businessData } from '@/data/business'
-import { Mail, MessageCircle, MapPin } from 'lucide-react'
+import { CreditCard, ExternalLink, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { usePaymentModal } from '@/hooks/usePaymentModal'
 
 export default function ContactSection() {
+  const { openPaymentModal } = usePaymentModal()
   const handleWhatsAppClick = () => {
     if (businessData.whatsappNumber) {
       const url = `https://wa.me/${businessData.whatsappNumber}?text=${encodeURIComponent(businessData.whatsappMessageTemplate)}`
@@ -60,6 +62,40 @@ export default function ContactSection() {
                 <div>
                   <p className="font-heading font-bold text-xl text-brand-darkGreen mb-1">Offices</p>
                   <p className="text-brand-darkText/70">Hyderabad • Bhubaneswar</p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4 pt-2">
+                <div className="bg-white p-4 rounded-xl border border-brand-primaryGold/30 shadow-sm">
+                  <CreditCard className="w-6 h-6 text-brand-deepGreen" />
+                </div>
+                <div className="space-y-2.5">
+                  <div>
+                    <p className="font-heading font-bold text-xl text-brand-darkGreen mb-1">
+                      Online Fee Payment
+                    </p>
+                    <p className="text-brand-darkText/70 text-sm">
+                      Pay your registration or consultation fee securely via Razorpay.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => openPaymentModal()}
+                      className="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-brand-deepGreen hover:bg-brand-darkGreen text-white text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      Pay Fee via Razorpay
+                    </button>
+                    <a
+                      href={businessData.payment.razorpayMeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-sm font-medium text-brand-deepGreen hover:text-brand-primaryGold underline underline-offset-4 transition-colors"
+                    >
+                      {businessData.payment.handle}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>

@@ -1,17 +1,29 @@
 import React, { useState, useEffect } from 'react'
 import { Menu, X } from 'lucide-react'
 import { businessData } from '@/data/business'
+import { usePaymentModal } from '@/hooks/usePaymentModal'
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const { openPaymentModal } = usePaymentModal()
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20)
 
-      const sections = ['home', 'about', 'services', 'job-visa', 'education-visa', 'locations', 'contact']
+      const sections = [
+        'home',
+        'about',
+        'services',
+        'job-visa',
+        'education-visa',
+        'global-showcase',
+        'locations',
+        'pay-fee',
+        'contact',
+      ]
       const scrollPosition = window.scrollY + 120
 
       for (const sectionId of sections) {
@@ -39,6 +51,7 @@ export default function Navbar() {
     { name: 'Education Visa', targetId: 'education-visa' },
     { name: 'Life Abroad', targetId: 'global-showcase' },
     { name: 'Locations', targetId: 'locations' },
+    { name: 'Pay Fee', targetId: 'pay-fee' },
     { name: 'Contact', targetId: 'contact' },
   ]
 
@@ -54,6 +67,8 @@ export default function Navbar() {
         top: offsetPosition,
         behavior: 'smooth'
       })
+    } else if (targetId === 'pay-fee') {
+      openPaymentModal()
     }
   }
 
@@ -82,13 +97,13 @@ export default function Navbar() {
           </button>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-8">
-            <ul className="flex items-center gap-6">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
+            <ul className="flex items-center gap-4 xl:gap-6">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <button
                     onClick={() => scrollToSection(link.targetId)}
-                    className={`text-sm font-medium transition-colors cursor-pointer hover:text-brand-primaryGold ${
+                    className={`text-sm font-medium whitespace-nowrap transition-colors cursor-pointer hover:text-brand-primaryGold ${
                       activeSection === link.targetId 
                         ? 'text-brand-primaryGold font-semibold border-b-2 border-brand-primaryGold pb-1' 
                         : 'text-brand-darkText'
@@ -101,7 +116,7 @@ export default function Navbar() {
             </ul>
             <button
               onClick={handleWhatsAppClick}
-              className="bg-brand-deepGreen text-white px-5 py-2.5 rounded-md font-medium text-sm hover:bg-brand-darkGreen transition-colors cursor-pointer"
+              className="bg-brand-deepGreen text-white px-5 py-2.5 rounded-md font-medium text-sm whitespace-nowrap hover:bg-brand-darkGreen transition-colors cursor-pointer"
             >
               WHATSAPP US
             </button>

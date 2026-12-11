@@ -12,7 +12,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select'
-import { CheckCircle2, Loader2 } from 'lucide-react'
+import { ArrowRight, CheckCircle2, CreditCard, Loader2 } from 'lucide-react'
+import { usePaymentModal } from '@/hooks/usePaymentModal'
+
+const SERVICE_TO_PAYMENT_PURPOSE = {
+  'job-visa': 'job-visa-registration',
+  'education-visa': 'education-visa-consultation',
+  'study-abroad-counseling': 'education-visa-consultation',
+  'visa-documentation-support': 'visa-documentation',
+}
 
 const formSchema = z.object({
   fullName: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -26,11 +34,14 @@ const formSchema = z.object({
 export default function ConsultationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
+  const [lastSubmitted, setLastSubmitted] = useState(null)
+  const { openPaymentModal } = usePaymentModal()
 
   const {
     register,
     handleSubmit,
     setValue,
+    getValues,
     reset,
     formState: { errors },
   } = useForm({
@@ -45,11 +56,20 @@ export default function ConsultationForm() {
     },
   })
 
+  const toPaymentPrefill = (values) => ({
+    fullName: values.fullName || '',
+    phone: values.phone || '',
+    email: values.email || '',
+    purpose: SERVICE_TO_PAYMENT_PURPOSE[values.service] || '',
+    notes: values.destination || '',
+  })
+
   const onSubmit = async (data) => {
     setIsSubmitting(true)
     // Placeholder for actual API submission
     setTimeout(() => {
       setIsSubmitting(false)
+      setLastSubmitted(data)
       setIsSuccess(true)
       reset()
       setTimeout(() => setIsSuccess(false), 5000)
@@ -66,12 +86,28 @@ export default function ConsultationForm() {
           <p className="text-brand-darkText/70">
             Thank you for reaching out. Our consultation team will contact you shortly to discuss your international plans.
           </p>
-          <Button 
-            className="mt-6 bg-brand-deepGreen hover:bg-brand-darkGreen"
-            onClick={() => setIsSuccess(false)}
-          >
-            Submit Another Request
-          </Button>
+          <div className="mt-6 flex flex-col sm:flex-row gap-3">
+            <Button 
+              className="bg-brand-deepGreen hover:bg-brand-darkGreen"
+              onClick={() => setIsSuccess(false)}
+            >
+              Submit Another Request
+            </Button>
+            {lastSubmitted && (
+              <Button
+                type="button"
+                variant="outline"
+                className="border-brand-primaryGold text-brand-darkGreen hover:bg-brand-primaryGold/10"
+                onClick={() => {
+                  setIsSuccess(false)
+                  openPaymentModal(toPaymentPrefill(lastSubmitted))
+                }}
+              >
+                <CreditCard className="w-4 h-4 mr-1.5" />
+                Pay Registration Fee
+              </Button>
+            )}
+          </div>
         </div>
       )}
 
@@ -170,6 +206,18 @@ export default function ConsultationForm() {
             'REQUEST CONSULTATION'
           )}
         </Button>
+
+        <div className="pt-2 text-center">
+          <button
+            type="button"
+            onClick={() => openPaymentModal(toPaymentPrefill(getValues()))}
+            className="inline-flex items-center justify-center gap-1.5 text-xs sm:text-sm font-medium text-brand-deepGreen hover:text-brand-primaryGold transition-colors cursor-pointer"
+          >
+            <CreditCard className="w-4 h-4" />
+            Ready to pay a fee? Pay securely via Razorpay
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </form>
     </div>
   )

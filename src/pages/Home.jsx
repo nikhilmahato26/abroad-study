@@ -10,6 +10,7 @@ import EducationVisaSection from '@/components/sections/EducationVisaSection'
 import GlobalExperienceShowcase from '@/components/sections/GlobalExperienceShowcase'
 import GlobalOpportunities from '@/components/sections/GlobalOpportunities'
 import LocationsSection from '@/components/sections/LocationsSection'
+import PayFeeSection from '@/components/sections/PayFeeSection'
 import AboutSection from '@/components/sections/AboutSection'
 import CTASection from '@/components/sections/CTASection'
 import ContactSection from '@/components/sections/ContactSection'
@@ -50,6 +51,7 @@ export default function Home() {
       <GlobalOpportunities />
       <AboutSection />
       <LocationsSection />
+      <PayFeeSection />
       <CTASection />
       <ContactSection />
     </main>

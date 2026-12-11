@@ -5,6 +5,8 @@ import Footer from '@/components/Footer'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import Home from '@/pages/Home'
 import ScrollToTop from '@/components/ScrollToTop'
+import PaymentModal from '@/components/PaymentModal'
+import { PaymentModalProvider } from '@/context/PaymentModalProvider'
 
 // Placeholder for other pages, linking back to home for now
 const Placeholder = ({ title }) => (
@@ -15,25 +17,28 @@ const Placeholder = ({ title }) => (
 
 export default function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="flex flex-col min-h-screen">
-        <Navbar />
-        <div className="flex-grow">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<Placeholder title="About" />} />
-            <Route path="/services" element={<Placeholder title="Services" />} />
-            <Route path="/job-visa" element={<Placeholder title="Job Visa" />} />
-            <Route path="/education-visa" element={<Placeholder title="Education Visa" />} />
-            <Route path="/locations" element={<Placeholder title="Locations" />} />
-            <Route path="/contact" element={<Placeholder title="Contact" />} />
-            <Route path="*" element={<Home />} />
-          </Routes>
+    <PaymentModalProvider>
+      <Router>
+        <ScrollToTop />
+        <div className="flex flex-col min-h-screen">
+          <Navbar />
+          <div className="flex-grow">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<Placeholder title="About" />} />
+              <Route path="/services" element={<Placeholder title="Services" />} />
+              <Route path="/job-visa" element={<Placeholder title="Job Visa" />} />
+              <Route path="/education-visa" element={<Placeholder title="Education Visa" />} />
+              <Route path="/locations" element={<Placeholder title="Locations" />} />
+              <Route path="/contact" element={<Placeholder title="Contact" />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </div>
+          <WhatsAppButton />
+          <PaymentModal />
+          <Footer />
         </div>
-        <WhatsAppButton />
-        <Footer />
-      </div>
-    </Router>
+      </Router>
+    </PaymentModalProvider>
   )
 }

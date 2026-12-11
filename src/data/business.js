@@ -5,6 +5,19 @@ export const businessData = {
   phone: "+91-8144018599",
   whatsappNumber: "918144018599", // Configuration variable - update this later
   whatsappMessageTemplate: "Hello Abroad Planners! I would like to schedule a consultation regarding ",
+  payment: {
+    provider: "Razorpay",
+    razorpayMeUrl: "https://razorpay.me/@abroadplanners",
+    handle: "@abroadplanners",
+    currency: "INR",
+    purposes: [
+      { value: "job-visa-registration", label: "Job Visa Registration Fee" },
+      { value: "education-visa-consultation", label: "Education Visa Consultation Fee" },
+      { value: "visa-documentation", label: "Visa & Documentation Support" },
+      { value: "post-visa-settlement", label: "Post-Visa / Main Payment" },
+      { value: "other", label: "Other Consultation / Service Fee" },
+    ],
+  },
   addresses: [
     {
       title: "Hyderabad Office",
